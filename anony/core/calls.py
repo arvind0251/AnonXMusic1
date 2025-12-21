@@ -68,7 +68,8 @@ class TgCall(PyTgCalls):
         )
 
         if not media.file_path:
-            return await message.edit_text(_lang["error_no_file"].format(config.SUPPORT_CHAT))
+            await message.edit_text(_lang["error_no_file"].format(config.SUPPORT_CHAT))
+            return await self.play_next(chat_id)
 
         stream = types.MediaStream(
             media_path=media.file_path,
@@ -141,9 +142,7 @@ class TgCall(PyTgCalls):
 
 
     async def play_next(self, chat_id: int) -> None:
-        if not await db.get_call(chat_id):
-            return
-
+        
         current_media = queue.get_current(chat_id)
 
         if current_media and current_media.file_path:
