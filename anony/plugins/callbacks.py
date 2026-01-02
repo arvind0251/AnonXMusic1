@@ -120,10 +120,7 @@ async def _controls(_, query: types.CallbackQuery):
 async def _help(_, query: types.CallbackQuery):
     data = query.data.split()
     if len(data) == 1:
-        await safe_answer(query, url=f"https://t.me/{app.username}?start=help")
-        return
-
-    await safe_answer(query)
+        await query.answer(query, url=f"https://t.me/{app.username}?start=help")
 
     if data[1] == "back":
         return await query.edit_message_text(
